@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-porcelain: #FAF8F4;
+  --color-sand: #F2EDE4;
+  --color-hairline: #E5DFD7;
+  --color-brand-red: #C81010;
+  --color-crimson: #9E0B0B;
+  --color-espresso: #141110;
+  --color-warm-gray: #635B54;
+  --color-accent-yellow: #F4B400;
+  --color-paper: #FFFDF9;
+  --color-status-green: #257942;
+  --color-muted-dot: #DFD8CE;
+
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F4;
+    color: #141110;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF8F4;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle film grain overlay (4% opacity organic SVG noise) */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Thermal paper serrated zigzag bottom tear edge */
+.receipt-edge-bottom {
+  position: relative;
+}
+.receipt-edge-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 7px, #FFFDF9 7px),
+    linear-gradient(45deg, transparent 7px, #FFFDF9 7px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-position: 0 -4px;
+  pointer-events: none;
+}
+
+/* Receipt dotted leader line */
+.receipt-leader {
+  background-image: radial-gradient(circle, #C8BFB3 0.9px, transparent 1px);
+  background-position: left 78%;
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Calm horizontal marquee ticker */
+@keyframes og-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: og-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Editorial crimson spotlight radial depth */
+.bg-crimson-spotlight {
+  background: radial-gradient(
+    ellipse 78% 72% at 32% 45%,
+    #D81919 0%,
+    #C81010 52%,
+    #9E0B0B 100%
+  );
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle pulsing status indicator */
+@keyframes og-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-status-dot {
+  animation: og-pulse-dot 2.2s ease-in-out infinite;
+}
